@@ -1,0 +1,18 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<footer class="band-char">
+    <div class="container">
+        <div class="split-grid" style="align-items:end;">
+            <div>
+                <h2 class="display-serif" style="color:#ffffff;font-size:32px;margin-bottom:10px;">PerpusKu</h2>
+                <p class="body-sm" style="color:rgba(255,255,255,0.72);max-width:440px;margin:0;">
+                    Sistem Informasi Perpustakaan Berbasis Object-Oriented Programming &mdash; Program Studi S1 Sains Data, Fakultas Informatika, Telkom University.
+                </p>
+            </div>
+            <div style="text-align:right;">
+                <p class="caption" style="color:rgba(255,255,255,0.6);margin:0;">
+                    Inheritance &bull; Abstract Class &bull; Interface &bull; Polymorphism &bull; Midtrans &bull; Chart.js &bull; OpenPDF
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>

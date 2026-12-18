@@ -1,0 +1,31 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%--
+    Breadcrumb. Sebelum include, isi atribut "breadcrumbs" berupa String[][]:
+    { {"Koleksi", "/catalog"}, {"Detail Koleksi", null} }  -> null = halaman saat ini.
+    "Home" selalu ditampilkan pertama.
+--%>
+<%
+    String[][] crumbItems = (String[][]) request.getAttribute("breadcrumbs");
+%>
+<nav aria-label="Breadcrumb">
+    <ol class="crumbs">
+        <li>
+            <a href="<%= request.getContextPath() %>/beranda" class="crumb-home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+                Home
+            </a>
+        </li>
+        <% if (crumbItems != null) {
+               for (String[] c : crumbItems) { %>
+        <li>
+            <svg class="crumb-sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            <% if (c[1] != null) { %>
+                <a href="<%= request.getContextPath() + c[1] %>"><%= c[0] %></a>
+            <% } else { %>
+                <span aria-current="page"><%= c[0] %></span>
+            <% } %>
+        </li>
+        <%     }
+           } %>
+    </ol>
+</nav>

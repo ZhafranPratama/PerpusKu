@@ -1,0 +1,68 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%
+    String role = (String) session.getAttribute("role");
+    com.perpusku.model.Anggota navAnggota = (com.perpusku.model.Anggota) session.getAttribute("anggota");
+%>
+<link rel="stylesheet" href="<%= request.getContextPath() %>/assets/vendor/lenis.css">
+<link rel="stylesheet" href="<%= request.getContextPath() %>/assets/css/perpusku-ui.css">
+<script src="<%= request.getContextPath() %>/assets/vendor/gsap.min.js" defer></script>
+<script src="<%= request.getContextPath() %>/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="<%= request.getContextPath() %>/assets/vendor/lenis.min.js" defer></script>
+<script src="<%= request.getContextPath() %>/assets/js/perpusku-ui.js" defer></script>
+<header class="pill-nav-wrap">
+    <nav class="pill-nav" aria-label="Navigasi Utama">
+        <a href="<%= request.getContextPath() %>/beranda" class="nav-brand">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:26px;border-radius:3px;background:#1c442d;color:#ffffff;font-size:11px;font-weight:700;box-shadow:inset 3px 0 0 rgba(0,0,0,0.2);">P</span>
+            <span>PerpusKu</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="<%= request.getContextPath() %>/beranda" class="nav-link">Library</a>
+            <a href="<%= request.getContextPath() %>/catalog" class="nav-link">Koleksi</a>
+            <% if ("ANGGOTA".equals(role)) { %>
+                <a href="<%= request.getContextPath() %>/member/dashboard" class="nav-link">Portal Anggota</a>
+            <% } else if ("ADMIN".equals(role)) { %>
+                <a href="<%= request.getContextPath() %>/admin/dashboard" class="nav-link">Portal Admin</a>
+            <% } else { %>
+                <a href="<%= request.getContextPath() %>/register" class="nav-link">Sign Up</a>
+            <% } %>
+        </div>
+
+        <div class="nav-actions">
+            <% if ("ANGGOTA".equals(role) && navAnggota != null) { %>
+                <a href="<%= request.getContextPath() %>/auth?action=logout" class="btn-pill btn-pill-sm btn-dark" style="padding:10px 18px;box-shadow:none;">Keluar</a>
+            <% } else if ("ADMIN".equals(role)) { %>
+                <a href="<%= request.getContextPath() %>/auth?action=logout" class="btn-pill btn-pill-sm btn-dark" style="padding:10px 18px;box-shadow:none;">Keluar</a>
+            <% } else { %>
+    <div class="login-dropdown" data-login-dropdown>
+        <button type="button" class="btn-pill btn-pill-sm btn-dark login-trigger"
+                aria-haspopup="true" aria-expanded="false" aria-controls="loginMenu">
+            Login
+            <svg class="login-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="login-menu" id="loginMenu" role="menu">
+            <a role="menuitem" href="<%= request.getContextPath() %>/login.jsp?role=MAHASISWA">
+                <span class="login-menu-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+                </span>
+                <span><strong>Mahasiswa</strong><small></small></span>
+            </a>
+            <a role="menuitem" href="<%= request.getContextPath() %>/login.jsp?role=DOSEN">
+                <span class="login-menu-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                </span>
+                <span><strong>Dosen</strong><small></small></span>
+            </a>
+            <a role="menuitem" href="<%= request.getContextPath() %>/login.jsp?role=ADMIN">
+                <span class="login-menu-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span><strong>Admin</strong><small></small></span>
+            </a>
+        </div>
+    </div>
+<% } %>
+        </div>
+    </nav>
+</header>

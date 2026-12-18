@@ -1,0 +1,45 @@
+CARA IMPORT PERPUSKU KE NETBEANS
+================================
+
+Kebutuhan: NetBeans 17+ (atau Apache NetBeans terbaru), Apache Tomcat 9.0.x, MySQL 8/9, dan JDK 17+
+(Tomcat 9.0.65 ke atas sudah mendukung Java 17; kalau Tomcat 9 Anda lebih lama, pakai JDK 11 saja -- lihat catatan di langkah 3).
+
+PENTING: Proyek ini memakai javax.servlet (bukan jakarta.servlet), karena itu wajib server
+Apache Tomcat 9.0.x (bukan Tomcat 10/11 yang sudah pindah ke namespace jakarta.*).
+
+1. DATABASE
+   - Buka HeidiSQL / phpMyAdmin / MySQL Workbench.
+   - Jalankan file:  database/db_perpustakaan.sql
+     (database db_perpustakaan dibuat ulang lengkap dengan data contoh).
+
+2. IMPORT PROYEK
+   - NetBeans > File > Import Project > From ZIP...
+   - Pilih file PerpusKu-NetBeans.zip, tentukan folder tujuan, klik Import.
+     (Alternatif: ekstrak zip, lalu File > Open Project > pilih folder PerpusKu.)
+
+3. JIKA MUNCUL "Resolve Problems" / "Missing Server"
+   - Klik kanan proyek > Resolve Problems (atau Properties > Run).
+   - Pilih server Apache Tomcat 9.0.x yang terpasang di komputer Anda.
+     Jika belum ada: Tools > Servers > Add Server > Apache Tomcat > arahkan ke folder hasil extract Tomcat 9.
+     Download Tomcat 9 di https://tomcat.apache.org/download-90.cgi (pilih zip "Core").
+     Catatan JDK: Tomcat 9.0.65 ke atas mendukung Java 17; jika versi Tomcat 9 Anda lebih lama,
+     set Source/Binary Format proyek ke Java 11 (klik kanan proyek > Properties > Sources) agar tetap kompatibel.
+
+4. KONEKSI DATABASE
+   - Edit Web Pages/WEB-INF/db.properties
+     db.user=root
+     db.password=ADMIN      <- ganti sesuai password MySQL Anda
+
+5. JALANKAN
+   - Klik kanan proyek > Clean and Build, lalu Run (F6).
+   - Buka http://localhost:8080/PerpusKu/beranda
+
+AKUN CONTOH
+   Pustakawan : admin / admin123
+   Mahasiswa  : zhafran@student.ac.id / mhs123
+   Mahasiswa  : nadia.putri@student.ac.id / nadia123
+   Diblokir   : salsabila.hasna@student.ac.id / mhs123
+   Dosen      : budi.santoso@lecturer.ac.id / dosen123
+
+Library MySQL Connector & OpenPDF sudah ada di web/WEB-INF/lib (tidak perlu download).
+Midtrans: isi key sandbox di WEB-INF/midtrans.properties, atau biarkan untuk mode simulasi.
